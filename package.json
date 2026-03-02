@@ -1,0 +1,97 @@
+{
+  "name": "code-karo",
+  "displayName": "code-karo",
+  "description": "This is a code completion AI Extension",
+  "version": "0.0.1",
+  "publisher": "mohdkabir",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mohd_Kabir/code-karo.git"
+  },
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:*"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Code Karo - AI Completion",
+      "properties": {
+        "codeKaro.endpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Ollama server URL"
+        },
+        "codeKaro.model": {
+          "type": "string",
+          "default": "deepseek-coder-v2:latest",
+          "description": "Model to use for code completions",
+          "enum": [
+            "deepseek-coder-v2:latest",
+            "codellama:7b",
+            "starcoder2:3b",
+            "qwen2.5-coder:7b"
+          ],
+          "enumDescriptions": [
+            "DeepSeek Coder V2 - Best quality",
+            "Code Llama 7B - Fast and capable",
+            "StarCoder2 3B - Lightweight",
+            "Qwen 2.5 Coder 7B - Good balance"
+          ]
+        },
+        "codeKaro.maxTokens": {
+          "type": "number",
+          "default": 128,
+          "minimum": 16,
+          "maximum": 512,
+          "description": "Maximum tokens to generate per suggestion"
+        },
+        "codeKaro.debounceDelay": {
+          "type": "number",
+          "default": 300,
+          "minimum": 100,
+          "maximum": 1000,
+          "description": "Delay in ms before triggering AI (lower = faster, more API calls)"
+        },
+        "codeKaro.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable AI inline suggestions"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.cjs",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.cjs --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.cjs --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.109.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.2",
+    "eslint": "^9.39.2",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.54.0"
+  },
+  "license": "MIT"
+}
